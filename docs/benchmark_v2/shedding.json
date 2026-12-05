@@ -1,0 +1,38 @@
+{
+  "label": "fault 7 @0.95",
+  "ex_feasible": false,
+  "ex_vmin": 0.9412871335288494,
+  "milp_feasible": true,
+  "milp_unserved": 270.0,
+  "milp_vmin": 0.9502923751197142,
+  "milp_time": 52.43385505700007,
+  "milp_plan": {
+    "solver": "MILP (LinDistFlow)",
+    "feasible": true,
+    "served_kw": 3445.0,
+    "unserved_kw": 270.0,
+    "loss_kw": 110.63,
+    "v_min_pu": 0.9503,
+    "switch_ops": 6,
+    "close": [
+      33,
+      34,
+      35
+    ],
+    "open": [
+      9,
+      14,
+      31
+    ],
+    "open_set": [
+      7,
+      9,
+      14,
+      31,
+      32,
+      36,
+      37
+    ],
+    "runtime_s": 52.434
+  }
+}

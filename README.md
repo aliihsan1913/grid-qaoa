@@ -7,8 +7,8 @@ Optimization Algorithm) performs on a real engineering problem: when a line fail
 distribution grid, which switches should be opened and closed to restore power in the
 best possible way?
 
-I formulated the problem as a QUBO, ran QAOA on a noiseless statevector simulator that I
-wrote myself, and compared the results with classical methods.
+I formulated the problem as a QUBO, ran QAOA on a custom noiseless statevector simulator
+built for this project, and compared the results with classical methods.
 **No real quantum hardware was used.**
 
 **Short answer:** QAOA clearly outperformed random search, but at this problem size it did
@@ -40,7 +40,7 @@ I chose a power distribution grid for four reasons:
 
 The project solves a fault scenario step by step:
 
-1. **Grid and physics.** I modeled the IEEE 33-bus test feeder and wrote my own AC power
+1. **Grid and physics.** The IEEE 33-bus test feeder is modeled with a custom AC power
    flow solver. Whatever method is used, every solution is finally checked with it.
 2. **Formulating a QUBO.** There is one variable per switch: 1 means the line is open.
    The switching cost can be written into the QUBO directly. Grid losses cannot, so they
@@ -52,7 +52,7 @@ The project solves a fault scenario step by step:
 4. **The QAOA circuit.** The circuit starts in a W state and uses an **XY mixer**.
    Together they guarantee that the rule "exactly one open line per loop" is never broken.
    The circuit angles are tuned by a classical optimizer, which is what makes QAOA hybrid.
-5. **My own simulator.** The circuit runs on a statevector simulator I wrote with NumPy.
+5. **Custom simulator.** The circuit runs on a statevector simulator built with NumPy for this project.
    A test checks that the simulator gives exactly the same result as the circuit's gate list.
 6. **Verification.** The most frequently measured results are made radial and checked
    with the AC power flow. The best one is kept.
@@ -74,7 +74,7 @@ I compared QAOA with three classical methods:
 - **PuLP + HiGHS / CBC:** building and solving the MILP model
 - **pandas and Matplotlib:** result tables and figures
 - **pytest:** 22 tests
-- **pandapower:** used only in the tests, to validate my power flow solver
+- **pandapower:** used only in the tests, to validate the project's power flow solver
 
 **Algorithms**
 - **Quantum:** QAOA (XY mixer, W-state initialization), QUBO formulation
